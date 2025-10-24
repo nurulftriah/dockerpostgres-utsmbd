@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  db_postgres:
+    container_name: ${PG_CONTAINER_NAME}
+    image: postgres:${PG_VERSION}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DBNAME}
+    ports:
+      - "${PG_PORT_EXT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - main_network
+
+  pgadmin4:
+    container_name: ${PGADMIN_CONTAINER_NAME}
+    image: dpage/pgadmin4:${PGADMIN_VERSION}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "${PGADMIN_PORT_EXT}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - main_network
+    depends_on:
+      - db_postgres
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+
+networks:
+  main_network:
+    driver: bridge

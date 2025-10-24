@@ -1,0 +1,25 @@
+CREATE ROLE backend_role;
+CREATE ROLE bi_role;
+CREATE ROLE data_engineer_role;
+
+CREATE USER backend_dev WITH PASSWORD 'backend123';
+CREATE USER bi_dev WITH PASSWORD 'bi123';
+CREATE USER data_engineer WITH PASSWORD 'data123';
+
+GRANT CONNECT ON DATABASE kuliahdb TO backend_dev, bi_dev, data_engineer;
+GRANT USAGE ON SCHEMA salam TO backend_dev, bi_dev, data_engineer;
+
+-- backend_dev
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA salam TO backend_dev;
+ALTER DEFAULT PRIVILEGES IN SCHEMA salam
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO backend_dev;
+
+-- bi_dev
+GRANT SELECT ON ALL TABLES IN SCHEMA salam TO bi_dev;
+ALTER DEFAULT PRIVILEGES IN SCHEMA salam
+GRANT SELECT ON TABLES TO bi_dev;
+
+-- data_engineer
+GRANT CREATE, USAGE ON SCHEMA salam TO data_engineer;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA salam TO data_engineer;
+ALTER DEFAULT PRIVILEGES IN SCHEMA salam
